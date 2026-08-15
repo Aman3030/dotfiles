@@ -1,0 +1,48 @@
+command_timeout = 800
+scan_timeout = 30
+add_newline = false
+format = "$directory$git_branch$git_status$fill$cmd_duration$nodejs$python$golang$line_break$character"
+
+[fill]
+symbol = " "
+
+[directory]
+style = "bold blue"
+truncation_length = 4
+truncate_to_repo = false
+read_only = " [locked]"
+
+[git_branch]
+symbol = "git "
+style = "bold purple"
+
+[git_status]
+style = "bold red"
+ahead = "up${count}"
+behind = "down${count}"
+diverged = "up${ahead_count}/down${behind_count}"
+modified = "!${count}"
+untracked = "?${count}"
+staged = "+${count}"
+
+[cmd_duration]
+min_time = 1500
+format = "[$duration]($style) "
+style = "yellow"
+
+[character]
+success_symbol = "[>](bold green)"
+error_symbol = "[>](bold red)"
+vimcmd_symbol = "[<](bold green)"
+
+[nodejs]
+symbol = "node "
+format = "[$symbol($version )]($style)"
+
+[python]
+symbol = "py "
+format = "[$symbol($version )]($style)"
+
+[golang]
+symbol = "go "
+format = "[$symbol($version )]($style)"

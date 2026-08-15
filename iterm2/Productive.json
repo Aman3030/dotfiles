@@ -1,0 +1,56 @@
+{
+  "Profiles": [
+    {
+      "Name": "Productive",
+      "Guid": "2A53D7ED-8F3A-4C41-9E97-27A453C032A7",
+      "Dynamic Profile Parent Name": "Default",
+      "Normal Font": "MesloLGS-NF-Regular 13",
+      "Non Ascii Font": "MesloLGS-NF-Regular 13",
+      "Use Non-ASCII Font": false,
+      "Use Bold Font": true,
+      "Use Italic Font": true,
+      "ASCII Ligatures": true,
+      "Non-ASCII Ligatures": true,
+      "Terminal Type": "xterm-256color",
+      "Scrollback Lines": 100000,
+      "Unlimited Scrollback": false,
+      "Mouse Reporting": true,
+      "Silence Bell": true,
+      "Visual Bell": true,
+      "Flashing Bell": false,
+      "Close Sessions On End": true,
+      "Jobs to Ignore": ["rlogin", "ssh", "slogin", "telnet"],
+      "Custom Directory": "Recycle",
+      "Working Directory": "~",
+      "Badge Text": "\\(session.name)",
+      "Background Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.047,
+        "Green Component": 0.055,
+        "Blue Component": 0.071,
+        "Alpha Component": 1
+      },
+      "Foreground Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.82,
+        "Green Component": 0.84,
+        "Blue Component": 0.86,
+        "Alpha Component": 1
+      },
+      "Cursor Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.38,
+        "Green Component": 0.78,
+        "Blue Component": 0.94,
+        "Alpha Component": 1
+      },
+      "Selection Color": {
+        "Color Space": "sRGB",
+        "Red Component": 0.18,
+        "Green Component": 0.22,
+        "Blue Component": 0.30,
+        "Alpha Component": 1
+      }
+    }
+  ]
+}

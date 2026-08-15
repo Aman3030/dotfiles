@@ -1,0 +1,5 @@
+[settings]
+# Honor existing .nvmrc and .python-version files during migration.
+idiomatic_version_file_enable_tools = ["node", "python"]
+experimental = false
+not_found_auto_install = false
