@@ -1,6 +1,6 @@
 [core]
 	pager = delta
-	editor = ~/.local/bin/editor
+	editor = code --wait
 
 [interactive]
 	diffFilter = delta --color-only

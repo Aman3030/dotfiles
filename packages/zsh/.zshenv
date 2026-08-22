@@ -14,8 +14,8 @@ path=(
 )
 export PATH
 
-# One executable wrapper avoids space-containing values such as "code --wait".
-export EDITOR="$HOME/.local/bin/editor"
+# VS Code is installed by the Brewfile and its CLI is linked onto PATH.
+export EDITOR="code --wait"
 export VISUAL="$EDITOR"
 export GIT_EDITOR="$EDITOR"
 export GH_EDITOR="$EDITOR"

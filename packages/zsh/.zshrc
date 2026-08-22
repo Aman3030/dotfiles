@@ -69,7 +69,7 @@ alias c='clear'
 alias g='git'
 alias gs='git status --short --branch'
 alias lg='git log --graph --decorate --oneline --all'
-alias v='editor'
+alias v='code --wait'
 alias reload='exec zsh'
 
 command -v eza >/dev/null && alias ls='eza --group-directories-first --icons=auto'

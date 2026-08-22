@@ -1,4 +1,4 @@
-STOW_PACKAGES := zsh tmux starship mise git editor iterm2
+STOW_PACKAGES := zsh tmux starship mise git iterm2
 STOW_FLAGS := --no-folding --dir=packages --target=$(HOME)
 STOW := $(firstword $(wildcard /opt/homebrew/bin/stow /usr/local/bin/stow))
 ifeq ($(STOW),)
@@ -29,7 +29,7 @@ doctor:
 	./doctor.sh
 
 check:
-	sh -n bootstrap.sh install.sh doctor.sh macos/apply-iterm-defaults.sh packages/editor/.local/bin/editor
+	sh -n bootstrap.sh install.sh doctor.sh macos/apply-iterm-defaults.sh
 	zsh -n packages/zsh/.zshenv packages/zsh/.zprofile packages/zsh/.zshrc
 	python3 -m json.tool 'packages/iterm2/Library/Application Support/iTerm2/DynamicProfiles/Productive.json' >/dev/null
 	@python_bin=python3; \

@@ -1,5 +1,2 @@
 .DS_Store
 *.local
-!packages/editor/.local/
-!packages/editor/.local/bin/
-!packages/editor/.local/bin/editor

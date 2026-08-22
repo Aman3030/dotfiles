@@ -28,8 +28,7 @@ The complete install performs all of the following in one run:
 
 - installs every formula, cask, and font in `Brewfile` without upgrading
   unrelated software;
-- creates Stow-managed links for zsh, tmux, Starship, mise, Git, the universal
-  VS Code editor wrapper, and iTerm2;
+- creates Stow-managed links for zsh, tmux, Starship, mise, Git, and iTerm2;
 - includes the managed Git defaults from your existing `~/.gitconfig` without
   replacing identity, signing, or editor settings;
 - installs pinned Node `24.17.0` and Python `3.14.7` runtimes with mise;
@@ -70,7 +69,6 @@ The Stow packages are independent:
 - `mise`: `~/.config/mise/config.toml`
 - `git`: Delta paging, navigable diffs, moved-line coloring, and `zdiff3`
   conflicts; VS Code editing; identity and signing remain machine-local
-- `editor`: `~/.local/bin/editor`, which opens VS Code with `--wait`
 - `iterm2`: the Productive dynamic profile
 
 To add another managed application, create `packages/<name>/` and mirror its
@@ -82,7 +80,7 @@ Makefile and `stow_packages` in `install.sh`.
 - `Ctrl-R`: fuzzy command history; `Ctrl-T`: fuzzy file insertion.
 - `Alt-C`: fuzzy directory change; `z <fragment>`: frecency directory jump.
 - `Ctrl-X Ctrl-E`: edit the current command in `$EDITOR`.
-- `v <path>`: open a file or directory in VS Code and wait for it to close.
+- `v <path>`: open a file or directory with `code --wait`.
 - `Cmd-D` / `Cmd-Shift-D`: split iTerm2 vertically / horizontally.
 - `Cmd-Option-Arrow`: move among iTerm2 panes.
 - `Cmd-Shift-Enter`: maximize or restore the active pane.
