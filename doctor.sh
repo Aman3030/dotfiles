@@ -8,7 +8,7 @@ elif [ -x /usr/local/bin/brew ]; then
 fi
 
 failed=0
-for command_name in zsh git stow starship fzf zoxide eza bat fd rg delta direnv tmux mise; do
+for command_name in zsh git stow starship fzf zoxide eza bat fd rg delta direnv tmux mise code editor; do
   if command -v "$command_name" >/dev/null 2>&1; then
     printf 'ok       %s\n' "$command_name"
   else
@@ -39,6 +39,7 @@ for target in \
   "$HOME/.zshrc" \
   "$HOME/.config/starship.toml" \
   "$HOME/.config/git/config" \
+  "$HOME/.local/bin/editor" \
   "$HOME/Library/Application Support/iTerm2/DynamicProfiles/Productive.json"
 do
   if [ -L "$target" ] && [ -e "$target" ]; then

@@ -13,3 +13,12 @@ path=(
   $path
 )
 export PATH
+
+# One executable wrapper avoids space-containing values such as "code --wait".
+export EDITOR="$HOME/.local/bin/editor"
+export VISUAL="$EDITOR"
+export GIT_EDITOR="$EDITOR"
+export GH_EDITOR="$EDITOR"
+export FCEDIT="$EDITOR"
+export SUDO_EDITOR="$EDITOR"
+export KUBE_EDITOR="$EDITOR"

@@ -32,8 +32,6 @@ bindkey '^[[B' history-beginning-search-forward
 bindkey '^[[1;5D' backward-word
 bindkey '^[[1;5C' forward-word
 
-export EDITOR="${EDITOR:-nvim}"
-export VISUAL="$EDITOR"
 export PAGER='less -FRX'
 export LESS='-R --mouse'
 export CLICOLOR=1
@@ -71,7 +69,7 @@ alias c='clear'
 alias g='git'
 alias gs='git status --short --branch'
 alias lg='git log --graph --decorate --oneline --all'
-alias v='$EDITOR'
+alias v='editor'
 alias reload='exec zsh'
 
 command -v eza >/dev/null && alias ls='eza --group-directories-first --icons=auto'

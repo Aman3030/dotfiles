@@ -36,3 +36,4 @@ brew "shfmt"
 # Emulator and patched font used by the profile
 cask "iterm2"
 cask "font-meslo-lg-nerd-font"
+cask "visual-studio-code"

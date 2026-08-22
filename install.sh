@@ -3,7 +3,7 @@ set -eu
 
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 timestamp=$(date +%Y%m%d-%H%M%S)
-stow_packages="zsh tmux starship mise git iterm2"
+stow_packages="zsh tmux starship mise git editor iterm2"
 apply_defaults=true
 
 for argument in "$@"; do
@@ -55,11 +55,14 @@ backup_conflict "$HOME/.config/mise/config.toml" \
   "$repo_dir/packages/mise/.config/mise/config.toml"
 backup_conflict "$HOME/.config/git/config" \
   "$repo_dir/packages/git/.config/git/config"
+backup_conflict "$HOME/.local/bin/editor" \
+  "$repo_dir/packages/editor/.local/bin/editor"
 backup_conflict \
   "$HOME/Library/Application Support/iTerm2/DynamicProfiles/Productive.json" \
   "$repo_dir/packages/iterm2/Library/Application Support/iTerm2/DynamicProfiles/Productive.json"
 
 mkdir -p "$HOME/.config/zsh" "$HOME/.config/mise" "$HOME/.config/git" \
+  "$HOME/.local/bin" \
   "$HOME/Library/Application Support/iTerm2/DynamicProfiles"
 if [ ! -e "$HOME/.config/zsh/local.zsh" ]; then
   cp "$repo_dir/examples/local.zsh" "$HOME/.config/zsh/local.zsh"

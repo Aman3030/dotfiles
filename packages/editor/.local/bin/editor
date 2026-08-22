@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+if command -v code >/dev/null 2>&1; then
+  exec code --wait "$@"
+fi
+
+vscode_cli="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
+if [ -x "$vscode_cli" ]; then
+  exec "$vscode_cli" --wait "$@"
+fi
+
+echo "Visual Studio Code CLI not found. Rerun the dotfiles bootstrap." >&2
+exit 127
