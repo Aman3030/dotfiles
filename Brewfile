@@ -8,8 +8,6 @@ brew "zoxide"
 brew "direnv"
 brew "tmux"
 brew "mise"
-# Retained for a zero-downtime migration; it is lazy-loaded only when invoked.
-brew "nvm"
 brew "neovim"
 brew "lazygit"
 

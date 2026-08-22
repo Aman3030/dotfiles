@@ -7,18 +7,33 @@ preferences.
 
 ## Install on a new Mac
 
-Install Apple's command-line tools and Homebrew, then:
+Clone the repository and run one command:
 
 ```sh
 git clone <your-repository-url> ~/Developer/dotfiles
 cd ~/Developer/dotfiles
-./install.sh --apply-macos-defaults
+./bootstrap.sh
 ```
+
+`bootstrap.sh` verifies Apple's Command Line Tools, installs Homebrew when it is
+missing, and then performs the complete setup. If Command Line Tools are absent,
+macOS shows its installer; finish it and rerun the same command.
 
 The installer is idempotent. Before the first Stow operation it backs up a
 conflicting file or link with a `.pre-stow-<timestamp>` suffix. It invokes Stow
 with `--no-folding`, so shared directories such as `~/.config` remain real
 directories containing file-level links.
+
+The complete install performs all of the following in one run:
+
+- installs every formula, cask, and font in `Brewfile` without upgrading
+  unrelated software;
+- creates Stow-managed links for zsh, tmux, Starship, mise, Git, and iTerm2;
+- includes the managed Git defaults from your existing `~/.gitconfig` without
+  replacing identity, signing, or editor settings;
+- installs pinned Node `24.17.0` and Python `3.14.7` runtimes with mise;
+- creates the untracked machine-local zsh file if it is missing;
+- applies global iTerm2 defaults and installs the Productive dynamic profile.
 
 Fully quit and reopen iTerm2 after the first install, then select the
 **Productive** profile. Dynamic profiles cannot be made the default through
@@ -26,16 +41,15 @@ iTerm2's ordinary static preference, so that selection remains machine-local.
 
 ## Runtime versions and local configuration
 
-`mise` recognizes `.nvmrc` and `.python-version` files. Install preferred global
-runtimes with:
+Node and Python are pinned in the managed mise configuration and installed by
+the bootstrap. `mise` also recognizes project `.nvmrc` and `.python-version`
+files. Update the pins deliberately by editing:
 
-```sh
-mise use --global node@lts python@latest
-```
+`packages/mise/.config/mise/config.toml`.
 
-The existing NVM installation is lazy-loaded by the first `node`, `npm`, `npx`,
-`corepack`, or `nvm` command. Keep API keys, work aliases, and machine-specific
-settings in `~/.config/zsh/local.zsh`; Stow deliberately does not manage it.
+Project `.nvmrc` files are handled by mise, so NVM is not needed on new
+machines. Keep API keys, work aliases, and machine-specific settings in
+`~/.config/zsh/local.zsh`; Stow deliberately does not manage it.
 
 ## Stow operations
 
@@ -53,6 +67,8 @@ The Stow packages are independent:
 - `tmux`: `.tmux.conf`
 - `starship`: `~/.config/starship.toml`
 - `mise`: `~/.config/mise/config.toml`
+- `git`: Delta paging, navigable diffs, moved-line coloring, and `zdiff3`
+  conflicts; identity and signing remain machine-local
 - `iterm2`: the Productive dynamic profile
 
 To add another managed application, create `packages/<name>/` and mirror its

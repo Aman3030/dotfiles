@@ -50,21 +50,6 @@ command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
-# Keep the old NVM installation available on demand during migration to mise.
-# The first Node-family command loads NVM; ordinary shell startup stays fast.
-if ! command -v node >/dev/null && [[ -n ${HOMEBREW_PREFIX:-} ]]; then
-  _load_nvm() {
-    unfunction nvm node npm npx corepack _load_nvm 2>/dev/null
-    export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
-    source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
-  }
-  nvm() { _load_nvm || return; nvm "$@"; }
-  node() { _load_nvm || return; command node "$@"; }
-  npm() { _load_nvm || return; command npm "$@"; }
-  npx() { _load_nvm || return; command npx "$@"; }
-  corepack() { _load_nvm || return; command corepack "$@"; }
-fi
-
 # Syntax highlighting must be sourced after widgets and plugins.
 if [[ -n ${HOMEBREW_PREFIX:-} ]]; then
   [[ -r "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&

@@ -1,3 +1,8 @@
+[tools]
+# Pinned defaults make a new machine immediately useful and repeatable.
+node = "24.17.0"
+python = "3.14.7"
+
 [settings]
 # Honor existing .nvmrc and .python-version files during migration.
 idiomatic_version_file_enable_tools = ["node", "python"]

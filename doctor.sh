@@ -17,10 +17,28 @@ for command_name in zsh git stow starship fzf zoxide eza bat fd rg delta direnv 
   fi
 done
 
+if [ "$(git config --get core.pager 2>/dev/null || true)" = delta ]; then
+  printf 'ok       Git Delta defaults\n'
+else
+  printf 'missing  managed Git include (rerun bootstrap)\n'
+  failed=1
+fi
+
+printf '\nManaged runtimes:\n'
+for runtime_command in node python; do
+  if runtime_version=$(mise exec -- "$runtime_command" --version 2>/dev/null); then
+    printf 'ok       %s\n' "$runtime_version"
+  else
+    printf 'missing  %s (run: mise install)\n' "$runtime_command"
+    failed=1
+  fi
+done
+
 printf '\nManaged links:\n'
 for target in \
   "$HOME/.zshrc" \
   "$HOME/.config/starship.toml" \
+  "$HOME/.config/git/config" \
   "$HOME/Library/Application Support/iTerm2/DynamicProfiles/Productive.json"
 do
   if [ -L "$target" ] && [ -e "$target" ]; then

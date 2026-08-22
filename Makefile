@@ -1,17 +1,20 @@
-STOW_PACKAGES := zsh tmux starship mise iterm2
+STOW_PACKAGES := zsh tmux starship mise git iterm2
 STOW_FLAGS := --no-folding --dir=packages --target=$(HOME)
 STOW := $(firstword $(wildcard /opt/homebrew/bin/stow /usr/local/bin/stow))
 ifeq ($(STOW),)
 STOW := stow
 endif
 
-.PHONY: install defaults restow unstow dry-run doctor check
+.PHONY: bootstrap install defaults restow unstow dry-run doctor check
+
+bootstrap:
+	./bootstrap.sh
 
 install:
-	./install.sh
+	./bootstrap.sh
 
 defaults:
-	./install.sh --apply-macos-defaults
+	./macos/apply-iterm-defaults.sh
 
 restow:
 	$(STOW) --restow $(STOW_FLAGS) $(STOW_PACKAGES)
@@ -26,7 +29,7 @@ doctor:
 	./doctor.sh
 
 check:
-	sh -n install.sh doctor.sh macos/apply-iterm-defaults.sh
+	sh -n bootstrap.sh install.sh doctor.sh macos/apply-iterm-defaults.sh
 	zsh -n packages/zsh/.zshenv packages/zsh/.zprofile packages/zsh/.zshrc
 	python3 -m json.tool 'packages/iterm2/Library/Application Support/iTerm2/DynamicProfiles/Productive.json' >/dev/null
 	@python_bin=python3; \
