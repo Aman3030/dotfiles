@@ -1,4 +1,5 @@
 # Shell and terminal
+brew "stow"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "starship"

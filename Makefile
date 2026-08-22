@@ -1,4 +1,11 @@
-.PHONY: install defaults doctor check
+STOW_PACKAGES := zsh tmux starship mise iterm2
+STOW_FLAGS := --no-folding --dir=packages --target=$(HOME)
+STOW := $(firstword $(wildcard /opt/homebrew/bin/stow /usr/local/bin/stow))
+ifeq ($(STOW),)
+STOW := stow
+endif
+
+.PHONY: install defaults restow unstow dry-run doctor check
 
 install:
 	./install.sh
@@ -6,11 +13,24 @@ install:
 defaults:
 	./install.sh --apply-macos-defaults
 
+restow:
+	$(STOW) --restow $(STOW_FLAGS) $(STOW_PACKAGES)
+
+unstow:
+	$(STOW) --delete $(STOW_FLAGS) $(STOW_PACKAGES)
+
+dry-run:
+	$(STOW) --simulate --verbose $(STOW_FLAGS) $(STOW_PACKAGES)
+
 doctor:
 	./doctor.sh
 
 check:
 	sh -n install.sh doctor.sh macos/apply-iterm-defaults.sh
-	zsh -n zsh/.zshenv zsh/.zprofile zsh/.zshrc
-	python3 -m json.tool iterm2/Productive.json >/dev/null
-	python3 -c 'import pathlib,tomllib; [tomllib.loads(p.read_text()) for p in map(pathlib.Path, ["config/starship.toml", "config/mise/config.toml"])]'
+	zsh -n packages/zsh/.zshenv packages/zsh/.zprofile packages/zsh/.zshrc
+	python3 -m json.tool 'packages/iterm2/Library/Application Support/iTerm2/DynamicProfiles/Productive.json' >/dev/null
+	@python_bin=python3; \
+	if [ -x /opt/homebrew/bin/python3 ]; then python_bin=/opt/homebrew/bin/python3; \
+	elif [ -x /usr/local/bin/python3 ]; then python_bin=/usr/local/bin/python3; fi; \
+	"$$python_bin" -c 'import pathlib,tomllib; [tomllib.loads(pathlib.Path(p).read_text()) for p in ["packages/starship/.config/starship.toml", "packages/mise/.config/mise/config.toml"]]'
+	git diff --check
