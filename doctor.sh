@@ -1,6 +1,12 @@
 #!/bin/sh
 set -eu
 
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -x /usr/local/bin/brew ]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
 failed=0
 for command_name in zsh git starship fzf zoxide eza bat fd rg delta direnv tmux mise; do
   if command -v "$command_name" >/dev/null 2>&1; then
