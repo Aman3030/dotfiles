@@ -29,6 +29,8 @@ The complete install performs all of the following in one run:
 - installs every formula, cask, and font in `Brewfile` without upgrading
   unrelated software;
 - creates Stow-managed links for zsh, tmux, Starship, mise, Git, and iTerm2;
+- configures Starship with the Catppuccin Powerline preset and installs the
+  Meslo Nerd Font glyphs it requires;
 - includes the managed Git defaults from your existing `~/.gitconfig` without
   replacing identity, signing, or editor settings;
 - installs pinned Node `24.17.0` and Python `3.14.7` runtimes with mise;
@@ -89,3 +91,8 @@ Makefile and `stow_packages` in `install.sh`.
 Useful familiar commands are enhanced interactively: `ls` uses eza, `cat` uses
 bat, and `top` uses btop. Prefix one with `command` when the system implementation
 is required.
+
+The Starship prompt uses the official Catppuccin Powerline preset. Its icons
+depend on the Brew-managed Meslo Nerd Font and the Productive iTerm2 profile.
+If icons render as boxes after bootstrapping a new Mac, fully quit iTerm2 and
+select the Productive profile so `MesloLGS-NF-Regular` becomes active.
