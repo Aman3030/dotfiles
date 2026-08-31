@@ -37,22 +37,11 @@ export LESS='-R --mouse'
 export CLICOLOR=1
 
 # ---------- tools ----------
-if [[ -n ${HOMEBREW_PREFIX:-} ]]; then
-  [[ -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
-    source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-fi
-
 command -v fzf >/dev/null && source <(fzf --zsh)
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 command -v starship >/dev/null && eval "$(starship init zsh)"
-
-# Syntax highlighting must be sourced after widgets and plugins.
-if [[ -n ${HOMEBREW_PREFIX:-} ]]; then
-  [[ -r "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
-    source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-fi
 
 # iTerm2 marks, command status, and working-directory reporting.
 [[ -r "$HOME/.iterm2_shell_integration.zsh" ]] &&
@@ -60,6 +49,20 @@ fi
 
 # Keep secrets, employer config, and machine-specific paths out of Git.
 [[ -r "$XDG_CONFIG_HOME/zsh/local.zsh" ]] && source "$XDG_CONFIG_HOME/zsh/local.zsh"
+
+# Autosuggestions should wrap widgets created by the integrations above.
+# Prefer history, then fall back to Zsh's completion engine.
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
+
+if [[ -n ${HOMEBREW_PREFIX:-} ]]; then
+  [[ -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
+    source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
+  # Syntax highlighting must be sourced after all widgets and plugins.
+  [[ -r "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
+    source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
 
 # ---------- conveniences ----------
 alias ..='cd ..'
